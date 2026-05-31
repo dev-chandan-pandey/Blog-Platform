@@ -17,7 +17,7 @@ exports.createPost = async (req, res, next) => {
     }
 };
 
-exports.getPosts = async (req, res, next) => {
+exports.getAllPosts = async (req, res, next) => {
     try {
         const { tag } = req.query;
         const query = {};
