@@ -47,7 +47,17 @@ exports.getPostById =async (req,res,next)=>{
 exports.updatePost = async(req,res,next)=>{
 
      try{
-        
+        let post = await Post.findById(req.params.id);
+        if(!post){
+            return res.status(404).json({massage:'post not found'});
+        }
+
+        if(post.author.toString()!==req.user._id.toString()){
+            return res.status(403).json({massage:'forbidden : you do not ownn this post'});
+        }
+
+        post = await Post.findByIdAndUpdate(req.params.id,req.body,{new:true});
+        res.json(post);
      }
      catch(error){
         next();
