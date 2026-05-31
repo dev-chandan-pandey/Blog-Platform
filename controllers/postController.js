@@ -1,5 +1,5 @@
 
-const Post = require('../model/Post');
+const Post = require('../models/Post');
 
 exports.createPost = async (req, res, next) => {
     try {

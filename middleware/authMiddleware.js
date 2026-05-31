@@ -1,5 +1,5 @@
 const jwt= require('jsonwebtoken');
-const User = require('../model/User');
+const User = require('../models/User');
 
 const authMiddleware = async (req, res, next) => {
     const authHeader = req.headers.authorization;
